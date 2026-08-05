@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loop — Shape your day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F6F2;
+    --paper-2:#EFEDE6;
+    --ink:#1B1D1F;
+    --ink-soft:#565b56;
+    --sage:#4A6B5A;
+    --sage-light:#DCE6DF;
+    --sage-dim:#89998f;
+    --gold:#C9A05C;
+    --gold-light:#EFDFBE;
+    --mist:#DEE3DD;
+    --line: rgba(27,29,31,0.10);
+    --line-strong: rgba(27,29,31,0.16);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 2px rgba(27,29,31,0.04), 0 12px 32px -16px rgba(27,29,31,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--sage); color:var(--paper);}
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sage);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:20px;
+    height:1px;
+    background:var(--sage);
+    display:inline-block;
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:1.05;
+  }
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,246,242,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .logo .dot{width:7px;height:7px;background:var(--sage);border-radius:2px;display:inline-block;}
+  .nav-links{display:flex; gap:36px; font-size:14px; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:10px 18px;
+    border-radius:100px;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .nav-cta:hover{background:var(--sage); transform:translateY(-1px);}
+  @media(max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:120px 0 80px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    margin:20px 0 24px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--sage);
+  }
+  .hero p.lead{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:460px;
+    line-height:1.6;
+    margin-bottom:36px;
+  }
+  .hero-ctas{display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    font-weight:600;
+    font-size:15px;
+    padding:15px 26px;
+    border-radius:100px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .btn-primary:hover{background:var(--sage); transform:translateY(-2px);}
+  .btn-ghost{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:2px;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .btn-ghost:hover{color:var(--ink); border-color:var(--ink);}
+
+  .hero-stats{
+    display:flex; gap:32px;
+    margin-top:56px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    max-width:460px;
+  }
+  .hero-stats div b{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;
+    display:block;
+    color:var(--ink);
+  }
+  .hero-stats div span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- HERO VISUAL: assembling day ---------- */
+  .hero-visual{
+    background:#ffffff;
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:28px 26px 32px;
+    position:relative;
+  }
+  .hv-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:20px;
+  }
+  .hv-head b{font-family:'Space Grotesk',sans-serif; font-size:17px;}
+  .hv-head span{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--sage-dim); text-transform:uppercase; letter-spacing:.05em;}
+
+  .hv-row{
+    display:grid;
+    grid-template-columns:44px 1fr;
+    gap:14px;
+    align-items:stretch;
+    margin-bottom:10px;
+    opacity:0;
+    transform:translateX(-14px);
+    animation:blockIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hv-row:nth-child(2){animation-delay:.15s;}
+  .hv-row:nth-child(3){animation-delay:.30s;}
+  .hv-row:nth-child(4){animation-delay:.45s;}
+  .hv-row:nth-child(5){animation-delay:.60s;}
+  .hv-row:nth-child(6){animation-delay:.75s;}
+  @keyframes blockIn{ to{opacity:1; transform:translateX(0);} }
+
+  .hv-time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    padding-top:12px;
+  }
+  .hv-block{
+    border-radius:10px;
+    padding:11px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    border-left:3px solid transparent;
+  }
+  .hv-block b{font-size:13.5px; font-weight:600; font-family:'Inter',sans-serif;}
+  .hv-block span{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em;}
+  .b-done{background:var(--paper-2); border-left-color:var(--mist);}
+  .b-active{background:var(--sage-light); border-left-color:var(--sage);}
+  .b-active b{color:var(--sage);}
+  .b-up{background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold);}
+  .b-rest{background:var(--paper-2); border-left-color:var(--mist);}
+
+  .hv-foot{
+    margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .hv-foot span{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-soft);}
+  .hv-tag{
+    background:var(--sage); color:#fff; font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; padding:5px 10px; border-radius:100px;
+  }
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero{padding:56px 0 48px;}
+    .hero-stats{gap:24px;}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:110px 0;}
+  section.tight{padding:80px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,44px); margin-top:16px;}
+  .section-head p{color:var(--ink-soft); font-size:16.5px; line-height:1.65; margin-top:16px; max-width:560px;}
+
+  /* ---------- PROBLEM ---------- */
+  .problem-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  .quote-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .quote-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:22px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .quote-row:last-child{border-bottom:none;}
+  .qtag{
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.06em;
+    background:var(--sage-light); color:var(--sage); padding:4px 8px; border-radius:5px;
+    white-space:nowrap; margin-top:2px;
+  }
+  .quote-row p{font-size:15.5px; line-height:1.55;}
+  .stat-row{display:flex; gap:40px; margin-top:44px;}
+  .stat-row div b{font-family:'Space Grotesk',sans-serif; font-size:38px; color:var(--sage); display:block;}
+  .stat-row div span{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; color:var(--ink-soft); letter-spacing:.04em;}
+
+  /* ---------- APPROACH ---------- */
+  .approach{background:var(--ink); color:var(--paper);}
+  .approach .eyebrow{color:var(--gold);}
+  .approach .eyebrow::before{background:var(--gold);}
+  .approach .section-head p{color:#b9bcb8;}
+  .rules{display:flex; flex-direction:column; gap:0; margin-top:8px;}
+  .rule{
+    display:grid; grid-template-columns:64px 1fr; gap:24px;
+    padding:28px 0; border-top:1px solid rgba(247,246,242,0.14);
+    align-items:baseline;
+  }
+  .rule:last-child{border-bottom:1px solid rgba(247,246,242,0.14);}
+  .rule b{font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:14px;}
+  .rule p{font-size:19px; font-family:'Space Grotesk',sans-serif; font-weight:500; letter-spacing:-0.01em;}
+  .rule small{display:block; margin-top:6px; font-family:'Inter',sans-serif; font-weight:400; font-size:14.5px; color:#a9ada7;}
+
+  /* ---------- SCREENS ---------- */
+  .screens-scroller{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:8px;
+  }
+  .screen-card{
+    background:#fff; border:1px solid var(--line); border-radius:20px;
+    padding:24px 24px 28px; box-shadow:var(--shadow);
+  }
+  .screen-card .label{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--sage);
+    text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;
+  }
+  .screen-card h3{font-family:'Space Grotesk',sans-serif; font-size:19px; margin-bottom:14px;}
+  .phone-mini{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:16px 14px; min-height:280px;
+  }
+  /* today mini */
+  .pm-row{display:flex; align-items:center; gap:10px; padding:9px 8px; border-radius:8px; margin-bottom:6px;}
+  .pm-row .t{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-soft); width:32px;}
+  .pm-row .bar{width:3px; align-self:stretch; border-radius:2px;}
+  .pm-row .txt b{display:block; font-size:12px; font-weight:600;}
+  .pm-row .txt span{font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--ink-soft); text-transform:uppercase;}
+  .pm-active{background:var(--sage-light);}
+  .pm-active .bar{background:var(--sage);}
+  .pm-active .txt b{color:var(--sage);}
+  .pm-up .bar{background:var(--gold);}
+  .pm-done .bar{background:var(--mist);}
+  /* add block mini */
+  .field-label{font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; color:var(--ink-soft); margin:10px 0 5px; letter-spacing:.05em;}
+  .field{background:#fff; border:1px solid var(--line-strong); border-radius:9px; padding:10px 12px; font-size:12.5px;}
+  .swatches{display:flex; gap:8px; margin-top:6px;}
+  .sw{width:24px; height:24px; border-radius:7px;}
+  .mini-btn{margin-top:16px; background:var(--ink); color:var(--paper); text-align:center; padding:11px; border-radius:9px; font-size:12.5px; font-weight:600;}
+  /* week mini */
+  .week-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; align-items:end; height:150px; margin-top:10px;}
+  .week-col{display:flex; flex-direction:column; gap:3px; height:100%; justify-content:flex-end;}
+  .week-col .wl{font-family:'JetBrains Mono',monospace; font-size:8px; color:var(--ink-soft); text-align:center; margin-bottom:4px;}
+  .week-col div.cell{border-radius:3px;}
+
+  @media(max-width:900px){ .screens-scroller{grid-template-columns:1fr;} }
+
+  /* ---------- SYSTEM ---------- */
+  .sys-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:20px; margin-top:8px;}
+  .swatch-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .swatch{
+    border-radius:14px; height:120px; padding:14px; display:flex; align-items:flex-end;
+    border:1px solid var(--line);
+  }
+  .swatch span{font-family:'JetBrains Mono',monospace; font-size:11px;}
+  .type-card, .comp-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; box-shadow:var(--shadow);
+  }
+  .type-card .field-label, .comp-card .field-label{margin-top:0;}
+  .type-card .sample{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px; margin-top:8px;}
+  .comp-card{margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+  .chip-primary{background:var(--ink); color:var(--paper); padding:11px 18px; border-radius:100px; font-weight:600; font-size:13.5px;}
+  .chip-ghost{border:1px solid var(--line-strong); padding:11px 18px; border-radius:100px; font-weight:600; font-size:13.5px;}
+  .chip-tag{background:var(--sage-light); color:var(--sage); padding:8px 14px; border-radius:100px; font-family:'JetBrains Mono',monospace; font-size:11.5px;}
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta{
+    text-align:center; padding:130px 0 90px;
+  }
+  .cta h2{font-size:clamp(32px,4.4vw,52px); max-width:680px; margin:0 auto 22px;}
+  .cta p{color:var(--ink-soft); font-size:17px; margin-bottom:36px;}
+  footer{border-top:1px solid var(--line); padding:36px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer .logo{font-size:16px;}
+  footer span{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span>Loop</span><span class="dot"></span></div>
+    <div class="nav-links">
+      <a href="#problem">Why</a>
+      <a href="#approach">Approach</a>
+      <a href="#screens">Product</a>
+      <a href="#system">Design system</a>
+    </div>
+    <a href="#cta" class="nav-cta">Get early access</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">MOBILE APP · 2026</div>
+      <h1>Design the day<br>as one shape,<br><em>not a list.</em></h1>
+      <p class="lead">Loop turns your to-dos into visible blocks of time — so you always know what's now, what's next, and what's actually left.</p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-primary">Get early access →</a>
+        <a href="#screens" class="btn-ghost">See the product</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>16h</b><span>Avg. waking hours</span></div>
+        <div><b>41→9</b><span>Open tasks, tamed</span></div>
+        <div><b>1</b><span>Timeline, not a list</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hv-head"><b>Today</b><span>Wed 15 · 3 of 5 done</span></div>
+      <div class="hv-row"><div class="hv-time">7:00</div><div class="hv-block b-done"><b>Morning routine</b><span>45 min · done</span></div></div>
+      <div class="hv-row"><div class="hv-time">9:00</div><div class="hv-block b-active"><b>Deep work — thesis</b><span>2h 30m · in progress</span></div></div>
+      <div class="hv-row"><div class="hv-time">12:00</div><div class="hv-block b-up"><b>Lunch + walk</b><span>45 min · upcoming</span></div></div>
+      <div class="hv-row"><div class="hv-time">13:30</div><div class="hv-block b-up"><b>Review & emails</b><span>1h · upcoming</span></div></div>
+      <div class="hv-row"><div class="hv-time">19:00</div><div class="hv-block b-rest"><b>Wind down</b><span>30 min · upcoming</span></div></div>
+      <div class="hv-foot"><span>Today's shape, at a glance</span><span class="hv-tag">FOCUS · 2H 30M</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="problem-grid">
+      <div class="reveal">
+        <div class="eyebrow">01 · Problem</div>
+        <h2 style="margin-top:16px;">To-do lists grow.<br>Days don't.</h2>
+        <p style="color:var(--ink-soft); font-size:16.5px; line-height:1.65; margin-top:18px; max-width:460px;">
+          Most task apps let people add endlessly, with no honest picture of how much time is actually left in a day. The list gets longer while the day stays the same size — and that gap is where the overwhelm comes from.
+        </p>
+        <div class="stat-row">
+          <div><b>16h</b><span>Avg. waking hours</span></div>
+          <div><b>41</b><span>Open tasks at once*</span></div>
+          <div><b>0</b><span>Sense of time left</span></div>
+        </div>
+      </div>
+      <div class="quote-card reveal">
+        <div class="quote-row"><span class="qtag">QUOTE</span><p>"I don't need more tasks. I need to see where they actually fit."</p></div>
+        <div class="quote-row"><span class="qtag">QUOTE</span><p>"By 3pm I've forgotten what I planned to do in the morning."</p></div>
+        <div class="quote-row"><span class="qtag">QUOTE</span><p>"Every app makes it easy to add. None make it easy to see the day as a whole."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">02 · Approach</div>
+      <h2>Every task becomes<br>a visible block.</h2>
+      <p>Loop replaces the list with a single horizontal timeline. A start, a length, a color — so the whole day is legible at a glance, and there's a natural ceiling on how much can fit.</p>
+    </div>
+    <div class="rules reveal">
+      <div class="rule"><b>01</b><div><p>One color per block type — never per individual task.</p><small>Categories stay recognizable at a glance instead of turning into a rainbow of one-offs.</small></div></div>
+      <div class="rule"><b>02</b><div><p>Time is spatial — length on screen equals length in real life.</p><small>A 2-hour block simply takes more space than a 20-minute one. No hidden durations.</small></div></div>
+      <div class="rule"><b>03</b><div><p>Adding a block always shows what it will push or replace.</p><small>Conflicts surface before you commit, not after.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">03 · Product</div>
+      <h2>Three screens.<br>One mental model.</h2>
+      <p>Today is the timeline itself. Adding a block feels like drawing. Zooming out to the week reveals the shape of your whole rhythm.</p>
+    </div>
+
+    <div class="screens-scroller reveal">
+      <div class="screen-card">
+        <div class="label">Today</div>
+        <h3>Today, at a glance</h3>
+        <div class="phone-mini">
+          <div class="pm-row pm-done"><div class="bar"></div><div class="t">7:00</div><div class="txt"><b>Morning routine</b><span>45m · done</span></div></div>
+          <div class="pm-row pm-active"><div class="bar"></div><div class="t">9:00</div><div class="txt"><b>Deep work</b><span>2h30 · active</span></div></div>
+          <div class="pm-row pm-up"><div class="bar"></div><div class="t">12:00</div><div class="txt"><b>Lunch + walk</b><span>45m · next</span></div></div>
+          <div class="pm-row pm-up"><div class="bar"></div><div class="t">13:30</div><div class="txt"><b>Review & emails</b><span>1h · next</span></div></div>
+          <div class="pm-row pm-up"><div class="bar"></div><div class="t">19:00</div><div class="txt"><b>Wind down</b><span>30m · next</span></div></div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="label">Add block</div>
+        <h3>Adding feels like drawing</h3>
+        <div class="phone-mini">
+          <div class="field-label">Name</div>
+          <div class="field">Read for 30 minutes</div>
+          <div class="field-label">When</div>
+          <div class="field">Today, 20:00 → 20:30</div>
+          <div class="field-label">Color tag</div>
+          <div class="swatches">
+            <div class="sw" style="background:var(--sage);"></div>
+            <div class="sw" style="background:var(--gold);"></div>
+            <div class="sw" style="background:var(--mist);"></div>
+          </div>
+          <div class="mini-btn">Add to Today</div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="label">Week</div>
+        <h3>Zoom out for the shape</h3>
+        <div class="phone-mini">
+          <div class="week-grid" id="weekGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">04 · Design system</div>
+      <h2>Quiet by default,<br>colorful on purpose.</h2>
+      <p>Every screen shares one rule: color marks meaning, not decoration. The result is an interface that stays calm even on a full day.</p>
+    </div>
+
+    <div class="swatch-row reveal">
+      <div class="swatch" style="background:var(--paper); border-color:var(--line-strong);"><span>paper · #F7F6F2</span></div>
+      <div class="swatch" style="background:var(--ink); color:var(--paper);"><span>ink · #1B1D1F</span></div>
+      <div class="swatch" style="background:var(--sage); color:#fff;"><span>sage · #4A6B5A</span></div>
+      <div class="swatch" style="background:var(--gold); color:#fff;"><span>gold · #C9A05C</span></div>
+    </div>
+
+    <div class="sys-grid reveal">
+      <div class="type-card">
+        <div class="field-label">Display — Space Grotesk</div>
+        <div class="sample">Shape your day</div>
+      </div>
+      <div class="comp-card">
+        <div class="chip-primary">Add to Today</div>
+        <div class="chip-ghost">Edit block</div>
+        <div class="chip-tag">FOCUS · 2H 30M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">05 · Early access</div>
+    <h2 style="margin-top:18px;">Your day already has a shape.<br>Loop just shows it to you.</h2>
+    <p>Joining the waitlist gets you first access when Loop opens up on iOS.</p>
+    <a href="#" class="btn-primary">Join the waitlist →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span>Loop</span><span class="dot"></span></div>
+    <span>Case study · Product concept · 2026</span>
+  </div>
+</footer>
+
+<script>
+  // build week grid: 7 days, stacked colored cells representing block types
+  const weekData = [
+    ['g','s','m'], ['g','s','s'], ['g','s','m','m'], ['s','g'], ['g','s'], ['m'], ['m']
+  ];
+  const labels = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+  const colorMap = {s:'var(--sage)', g:'var(--gold-light)', m:'var(--mist)'};
+  const grid = document.getElementById('weekGrid');
+  weekData.forEach((col,i)=>{
+    const c = document.createElement('div');
+    c.className='week-col';
+    const l = document.createElement('div');
+    l.className='wl'; l.textContent=labels[i];
+    c.appendChild(l);
+    col.forEach(type=>{
+      const cell=document.createElement('div');
+      cell.className='cell';
+      cell.style.background=colorMap[type];
+      cell.style.height = (18+Math.random()*22)+'px';
+      c.appendChild(cell);
+    });
+    grid.appendChild(c);
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
